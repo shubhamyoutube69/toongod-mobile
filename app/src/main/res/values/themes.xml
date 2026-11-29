@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ToonGodMobile" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/mob_bg</item>
+        <item name="android:colorBackground">@color/mob_bg</item>
+        <item name="android:statusBarColor">@color/mob_bg</item>
+        <item name="android:navigationBarColor">@color/mob_bottom_bar</item>
+        <item name="android:textColorPrimary">@color/mob_text_primary</item>
+        <item name="android:textColorSecondary">@color/mob_text_secondary</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="colorAccent">@color/mob_accent</item>
+    </style>
+
+    <style name="Theme.ToonGodMobile.Reader" parent="Theme.ToonGodMobile">
+        <item name="android:windowBackground">@color/mob_black</item>
+        <item name="android:colorBackground">@color/mob_black</item>
+        <item name="android:statusBarColor">@color/mob_black</item>
+        <item name="android:navigationBarColor">@color/mob_black</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

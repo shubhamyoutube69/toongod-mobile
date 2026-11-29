@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/readerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mob_black"
+    android:keepScreenOn="true">
+
+    <!-- Full-Width Edge-to-Edge Zero-Zoom Comic Strip -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerReader"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/mob_black"
+        android:clipToPadding="false"
+        android:padding="0dp"
+        android:scrollbars="none" />
+
+    <!-- Loading / Error Overlay -->
+    <LinearLayout
+        android:id="@+id/readerStatusOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#E6000000"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:id="@+id/readerProgress"
+            android:layout_width="42dp"
+            android:layout_height="42dp" />
+
+        <TextView
+            android:id="@+id/tvReaderStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:textColor="@color/mob_text_primary"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:id="@+id/readerStatusButtons"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/btnReaderRetry"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_button"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:text="Retry"
+                android:textAllCaps="false"
+                android:textColor="@color/mob_text_primary" />
+
+            <Button
+                android:id="@+id/btnReaderVerify"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_button_primary"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:text="Verify in Browser"
+                android:textAllCaps="false"
+                android:textColor="@color/mob_text_primary" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Brief Transient HUD Pill -->
+    <TextView
+        android:id="@+id/tvReaderHud"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/bg_reader_pill"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp"
+        android:textColor="@color/mob_text_primary"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- Double-Tap Center Reader Overlay (Top & Bottom Bars) -->
+    <FrameLayout
+        android:id="@+id/readerMenuOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66000000"
+        android:clickable="true"
+        android:fitsSystemWindows="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <!-- Top Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:background="@color/mob_overlay_bg"
+            android:clickable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="10dp">
+
+            <Button
+                android:id="@+id/btnMenuBack"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_button"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="← Back"
+                android:textAllCaps="false"
+                android:textColor="@color/mob_text_primary"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvMenuChapterTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/mob_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvMenuSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/mob_text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnMenuTopClose"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_button"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="Hide"
+                android:textAllCaps="false"
+                android:textColor="@color/mob_text_primary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Bottom Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:background="@color/mob_overlay_bg"
+            android:clickable="true"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Auto-Scroll"
+                android:textColor="@color/mob_text_secondary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnAutoOff"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_button"
+                    android:text="Off"
+                    android:textAllCaps="false"
+                    android:textColor="@color/mob_text_primary"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnAutoSlow"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_button"
+                    android:text="Slow"
+                    android:textAllCaps="false"
+                    android:textColor="@color/mob_text_primary"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnAutoMedium"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_button"
+                    android:text="Medium"
+                    android:textAllCaps="false"
+                    android:textColor="@color/mob_text_primary"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnAutoFast"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_button"
+                    android:text="Fast"
+                    android:textAllCaps="false"
+                    android:textColor="@color/mob_text_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnMenuPrev"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_button"
+                    android:text="Prev"
+                    android:textAllCaps="false"
+                    android:textColor="@color/mob_text_primary"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnMenuChapters"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1.15"
+                    android:background="@drawable/bg_button"
+                    android:text="Chapters"
+                    android:textAllCaps="false"
+                    android:textColor="@color/mob_text_primary"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnMenuComments"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1.25"
+                    android:background="@drawable/bg_button"
+                    android:text="💬 Comments"
+                    android:textAllCaps="false"
+                    android:textColor="@color/mob_text_primary"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnMenuNext"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_button"
+                    android:text="Next"
+                    android:textAllCaps="false"
+                    android:textColor="@color/mob_text_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+</FrameLayout>

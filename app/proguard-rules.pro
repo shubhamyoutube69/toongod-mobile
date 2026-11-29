@@ -1,0 +1,5 @@
+-keep class com.toongod.mobile.data.db.** { *; }
+-keep class com.toongod.mobile.data.model.** { *; }
+-dontwarn org.jsoup.**
+-dontwarn okio.**
+-dontwarn okhttp3.**

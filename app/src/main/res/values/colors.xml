@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="mob_black">#000000</color>
+    <color name="mob_bg">#0B0C10</color>
+    <color name="mob_surface">#141720</color>
+    <color name="mob_surface_elevated">#1D2230</color>
+    <color name="mob_bottom_bar">#11141C</color>
+    <color name="mob_border">#2B3245</color>
+    <color name="mob_accent">#38BDF8</color>
+    <color name="mob_accent_dark">#0284C7</color>
+    <color name="mob_text_primary">#F8FAFC</color>
+    <color name="mob_text_secondary">#94A3B8</color>
+    <color name="mob_text_muted">#64748B</color>
+    <color name="mob_overlay_bg">#EE11141C</color>
+    <color name="mob_pill_bg">#D9121620</color>
+    <color name="mob_read_text">#64748B</color>
+</resources>
